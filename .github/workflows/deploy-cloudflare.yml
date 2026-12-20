@@ -19,7 +19,7 @@ jobs:
       ADMIN: ${{ secrets.ADMIN || vars.ADMIN }}
       PASSWORD: ${{ secrets.PASSWORD || vars.PASSWORD }}
       JWT_SECRET: ${{ secrets.JWT_SECRET || vars.JWT_SECRET }}
-      MAILGUN_API_KEY: ${{ secrets.MAILGUN_API_KEY }}
+      SPARKPOST_API_KEY: ${{ secrets.SPARKPOST_API_KEY }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
       D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID || vars.D1_DATABASE_ID }}
@@ -120,7 +120,7 @@ jobs:
           sed -i "s|\${LINUXDO_CLIENT_ID}|${LINUXDO_CLIENT_ID}|g" "$CONFIG_FILE"
           sed -i "s|\${LINUXDO_CLIENT_SECRET}|${LINUXDO_CLIENT_SECRET}|g" "$CONFIG_FILE"
           sed -i "s|\${LINUXDO_CALLBACK_URL}|${LINUXDO_CALLBACK_URL}|g" "$CONFIG_FILE"
-          sed -i "s|\${MAILGUN_API_KEY}|${MAILGUN_API_KEY}|g" "$CONFIG_FILE"
+          sed -i "s|\${SPARKPOST_API_KEY}|${SPARKPOST_API_KEY}|g" "$CONFIG_FILE"
           
           echo "✅ Environment setup completed."
 
