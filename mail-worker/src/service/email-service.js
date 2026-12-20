@@ -804,7 +804,7 @@ const emailService = {
 		};
 	},
 
-	async sendByResend(resendToken, params) {
+	async sendByResend(resendToken, params) { 		if (resendToken && resendToken.startsWith('mlsn.')) { const atts = await this.toResendAttachments(params.attachments); const body = { from:{email:params.accountEmail,name:params.name}, to:params.receiveEmail.map(email=>({email})), subject:params.subject, text:params.text||'', html:params.html||'' }; if(params.ccEmail.length) body.cc=params.ccEmail.map(email=>({email})); if(params.bccEmail.length) body.bcc=params.bccEmail.map(email=>({email})); if(atts.length) body.attachments=atts.map(a=>({content:a.content,filename:a.filename,disposition:a.contentId?'inline':'attachment',...(a.contentId?{id:a.contentId.replace(/^<|>$/g,'')}:{})})); const r = await fetch('https://api.mailersend.com/v1/email',{method:'POST',headers:{Authorization:'Bearer '+resendToken,'Content-Type':'application/json'},body:JSON.stringify(body)}); if(!r.ok){ const t=await r.text(); return {data:null,error:{message:'MailerSend '+r.status+': '+t.slice(0,300)}}; } return {data:{id:r.headers.get('x-message-id')||'mailersend'},error:null}; }
 		const resend = new Resend(resendToken);
 
 		const sendForm = {
